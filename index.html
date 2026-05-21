@@ -1,0 +1,900 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accueil - Pemntum</title>
+    <link rel="shortcut icon" href="images/favicon.png" type="image/x-icon">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="https://unicons.iconscout.com/release/v4.0.8/css/line.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+    <!-- <link rel="stylesheet" href="vue/css/styles.css"> -->
+</head>
+<style>
+    /* ======= Variables ======= */
+    :root {
+        --body-color: #fff;
+        --color-white: #fff;
+        --text-color-second: #444;
+        --text-color-third: #1e9fab;
+        --first-color: #00c9ff;
+        --third-color:rgb(49, 192, 180);
+        --first-shadow-color: rgba(0, 0, 0, 0.1);
+    }
+
+    /* ======= Réinitialisation et styles de base ======= */
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        background: var(--body-color);
+        color: var(--text-color-second);
+        font-size: 16px;
+    }
+
+    .container {
+        max-width: 100vw;
+        /* Utiliser toute la largeur disponible */
+        overflow-x: hidden;
+        /* Empêche le défilement horizontal */
+    }
+
+    /* ======= Navigation Bar ======= */
+    nav {
+        position: fixed;
+        width: 100%;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: var(--body-color);
+        padding: 15px 9vw;
+        height: 80px;
+        z-index: 1000;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        /* Légère ombre pour la navigation */
+    }
+
+    .nav-logo .nav-name {
+        font-size: 28px;
+        font-weight: 600;
+        color: var(--text-color-third);
+    }
+
+    .nav-logo span {
+        color: var(--text-color-second);
+        font-size: 2rem;
+    }
+
+    .nav-menu {
+        display: flex;
+    }
+
+    .nav_menu_list {
+        display: flex;
+        list-style: none;
+        align-items: center;
+        /* Centrer verticalement les éléments de menu */
+    }
+
+    .nav_menu_list .nav-list {
+        margin: 0 15px;
+        /* Espacement ajusté */
+    }
+
+    .nav-link {
+        text-decoration: none;
+        color: var(--text-color-second);
+        font-weight: 500;
+        transition: color 0.3s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        color: var(--first-color);
+    }
+
+    .nav-button .btn {
+        padding: 8px 20px;
+        /* Ajustement du padding */
+        background: var(--first-color);
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        text-decoration: none;
+        /* Pour le lien */
+        font-weight: 500;
+        transition: background-color 0.3s ease;
+    }
+
+    .nav-button .btn:hover {
+        background-color: #00a0d9;
+        /* Couleur au survol */
+    }
+
+    .nav-menu-btn {
+        display: none;
+        font-size: 28px;
+        cursor: pointer;
+        color: var(--text-color-second);
+    }
+
+    /* ======= Sections Générales ======= */
+    .wrapper {
+        padding-top: 100px;
+        padding-inline: 10vw;
+    }
+
+    .section {
+        padding: 80px 0;
+        min-height: 100vh;
+        /* S'assurer que les sections prennent au moins la hauteur de la fenêtre */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        /* Centrer le contenu verticalement */
+    }
+
+    .top-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .top-header h1 {
+        font-size: 2.5rem;
+        color: var(--text-color-third);
+        margin-bottom: 10px;
+    }
+
+    .top-header span {
+        font-size: 1rem;
+        color: var(--text-color-second);
+    }
+
+    .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+        justify-content: center;
+        /* Centrer les colonnes */
+        align-items: flex-start;
+        /* Alignement en haut des colonnes */
+    }
+
+    .col {
+        flex: 1;
+        min-width: 300px;
+        /* Largeur minimale pour éviter un trop petit rétrécissement */
+        max-width: 500px;
+        /* Largeur maximale pour éviter que ça ne devienne trop large */
+    }
+
+    /* ======= Section Accueil (Featured Box) ======= */
+    .featured-box {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        /* Centrer verticalement les éléments */
+        min-height: calc(100vh - 80px);
+        /* Hauteur moins la nav bar */
+    }
+
+    .featured-text {
+        flex: 1;
+        max-width: 600px;
+        /* Ajuster la largeur maximale du texte */
+        padding: 2rem 0;
+        /* Padding vertical */
+        text-align: left;
+        /* Alignement du texte à gauche par défaut */
+    }
+
+    .typenames {
+        background-color: var(--third-color);
+        color: white;
+        font-size: 30px;
+        padding: 5px 10px;
+        border-radius: 5px;
+        display: inline-block;
+        margin-bottom: 10px;
+    }
+
+    .typerole {
+        font-size: 40px;
+        margin-top: 10px;
+        line-height: 1.2;
+    }
+
+    .typetext {
+        color: var(--text-color-third);
+        font-weight: 600;
+    }
+
+    .featured-text-info p {
+        margin: 20px 0;
+        line-height: 1.6;
+        color: var(--text-color-second);
+    }
+
+    .featured-text-btn {
+        margin-top: 30px;
+        display: flex;
+        gap: 15px;
+        /* Espacement entre les boutons */
+        flex-wrap: wrap;
+        /* Permet aux boutons de passer à la ligne sur petits écrans */
+    }
+
+    .featured-text-btn .btn {
+        padding: 10px 20px;
+        background: var(--first-color);
+        color: white;
+        font-weight: bold;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+        text-decoration: none;
+        /* Pour les liens */
+        display: inline-flex;
+        /* Pour aligner l'icône et le texte */
+        align-items: center;
+        gap: 5px;
+    }
+
+    .featured-text-btn .btn-download-alt {
+        background-color: #fff;
+        color: #000;
+        border: 1px solid var(--first-color);
+    }
+
+    .featured-text-btn .btn-download-alt:hover {
+        background-color: var(--first-color);
+        color: white;
+    }
+
+    .featured-text-btn .btn:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+        background-color: #ffd633;
+        /* Couleur au survol pour le bouton "Engager Moi" */
+    }
+
+    .social-icons {
+        display: flex;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .social-icons .icon {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: var(--color-white);
+        box-shadow: 0 2px 5px var(--first-shadow-color);
+        transition: all 0.3s ease;
+    }
+
+    .social-icons .icon i {
+        font-size: 24px;
+        color: #444;
+        transition: color 0.3s;
+    }
+
+    .social-icons .icon:hover {
+        background-color: var(--first-color);
+    }
+
+    .social-icons .icon:hover i {
+        color: var(--color-white);
+    }
+
+    .featured-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 0;
+    }
+
+    .featured-image img {
+        width: 280px;
+        /* Taille légèrement augmentée pour un meilleur impact visuel */
+        height: 280px;
+        object-fit: cover;
+        border-radius: 50%;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-15px);
+            /* Amplitude légèrement augmentée */
+        }
+    }
+
+    /* ======= À Propos (About) et Contact Info Boxes ======= */
+    .about-info,
+    .contact-info-box {
+        text-align: start;
+        /* Alignement du texte au début de la div */
+        background-color: #e6dfdf;
+        /* Couleur de fond du formulaire/info */
+        border-radius: 8px;
+        /* Arrondir les coins */
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        /* Ombre */
+        padding: 30px;
+        /* Espacement intérieur augmenté */
+        width: 100%;
+        max-width: 500px;
+        /* Largeur maximale pour les boîtes */
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .about-info:hover,
+    .contact-info-box:hover {
+        background-color: #ace0ee;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .about-info h3,
+    .contact-info-box h3,
+    .skill-title {
+        text-align: center;
+        /* Centrer le titre */
+        color: #333;
+        margin-bottom: 20px;
+        font-size: 1.5rem;
+    }
+
+    .about-info p,
+    .contact-info-box p {
+        line-height: 1.6;
+        margin-bottom: 15px;
+        color: #555;
+    }
+
+    .about-btn {
+        margin-top: 20px;
+        text-align: center;
+        /* Centrer le bouton de téléchargement du CV */
+    }
+
+    /* ======= Compétences (Skills) ======= */
+    .skills-box {
+        margin-bottom: 30px;
+        background-color: #f9f9f9;
+        padding: 20px;
+        border-radius: 8px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .skill-title {
+        text-align: left;
+        /* Alignement à gauche pour les titres de compétences */
+        margin-bottom: 15px;
+    }
+
+    .skills-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        /* Espacement entre les tags de compétences */
+    }
+
+    .skills-list span {
+        background: var(--first-color);
+        color: white;
+        padding: 8px 15px;
+        /* Padding ajusté */
+        border-radius: 5px;
+        display: inline-block;
+        font-size: 0.9rem;
+        white-space: nowrap;
+        /* Empêche les tags de se casser sur plusieurs lignes */
+    }
+
+    /* ======= Projets et Certificats (Project/Certificate Boxes) ======= */
+    .project-container {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 30px;
+        /* Espacement ajusté */
+    }
+
+    .project-box {
+        flex: 1 1 280px;
+        /* Permet aux boîtes de s'adapter et de grandir */
+        padding: 30px;
+        background: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px var(--first-shadow-color);
+        text-align: center;
+        transition: transform 0.9s ease, box-shadow 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .project-box:hover {
+        /* color:white;
+        background:#00c9ff;
+        backgroud: opacity 0.25em; */
+        transform: translateY(-5px);
+        box-shadow: 0 8px 16px rgba(0, 162, 190, 0.15);
+    }
+
+    .project-box i {
+        font-size: 50px;
+        /* Taille d'icône augmentée */
+        color: var(--first-color);
+        margin-bottom: 15px;
+    }
+
+    .project-box h3 {
+        font-size: 1.4rem;
+        color: var(--text-color-third);
+        margin-bottom: 10px;
+    }
+
+    .project-box label {
+        font-size: 1rem;
+        color: #777;
+        margin-bottom: 15px;
+        display: block;
+        /* Pour s'assurer qu'il prend sa propre ligne */
+    }
+
+    .link-project {
+        text-decoration: none;
+        color: #000000;
+        font-weight: 600;
+        transition: color 0.3s ease;
+    }
+
+    .link-project:hover {
+        color: var(--first-color);
+    }
+
+    /* ======= Footer ======= */
+    footer {
+        text-align: center;
+        padding: 20px;
+        background: #f1f1f1;
+        color: #555;
+        font-size: 0.9rem;
+        border-top: 1px solid #eee;
+    }
+
+    /* Responsive Design */
+    @media screen and (max-width: 992px) {
+        nav {
+            padding: 15px 5vw;
+        }
+
+        .wrapper {
+            padding-inline: 5vw;
+        }
+
+        .featured-text {
+            text-align: center;
+            /* Centrer le texte pour les tablettes */
+        }
+
+        .featured-text-btn {
+            justify-content: center;
+            /* Centrer les boutons */
+        }
+
+        .social-icons {
+            justify-content: center;
+            /* Centrer les icônes sociales */
+        }
+
+        .featured-image {
+            margin-top: 40px;
+            /* Espacement du haut */
+        }
+
+        .featured-image img {
+            width: 200px;
+            height: 200px;
+        }
+    }
+
+    @media screen and (max-width: 768px) {
+        .nav-menu {
+            position: fixed;
+            left: -100%;
+            /* Caché par défaut */
+            top: 80px;
+            flex-direction: column;
+            width: 100%;
+            height: calc(100vh - 80px);
+            background: white;
+            transition: left 0.3s ease-in-out;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .nav-menu.active {
+            left: 0;
+        }
+
+        .nav_menu_list {
+            flex-direction: column;
+            gap: 25px;
+            /* Plus d'espace entre les éléments de menu */
+        }
+
+        .nav-list a {
+            font-size: 1.2rem;
+            /* Taille de police plus grande pour le menu mobile */
+        }
+
+        .nav-menu-btn {
+            display: block;
+        }
+
+        .nav-button {
+            display: none;
+            /* Cache le bouton CV dans la nav sur mobile */
+        }
+
+        .featured-box {
+            flex-direction: column;
+            text-align: center;
+            justify-content: center;
+            /* Centrer sur l'axe principal */
+        }
+
+        .featured-image {
+            order: -1;
+            /* Place l'image au-dessus du texte sur mobile */
+            margin-bottom: 30px;
+        }
+
+        .featured-image img {
+            width: 220px;
+            height: 220px;
+        }
+
+        .typerole {
+            font-size: 30px;
+        }
+
+        .typenames {
+            font-size: 24px;
+        }
+
+        .row {
+            flex-direction: column;
+            align-items: center;
+            /* Centrer les colonnes verticalement */
+        }
+
+        .col {
+            min-width: unset;
+            /* Supprime la contrainte de largeur minimale */
+            width: 100%;
+            /* Prend toute la largeur disponible */
+            max-width: 400px;
+            /* Limite la largeur sur les écrans très larges pour rester lisible */
+            height: 100%;
+            /* hauteur necessaire */
+        }
+
+        .about-info,
+        .contact-form,
+        .contact-info-box {
+            height: 100%;
+            /* hauteur necessaire */
+            padding: 20px;
+        }
+
+        .skills-box {
+            padding: 15px;
+        }
+
+        .project-container {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .project-box {
+            width: 90%;
+            /* Ajuster la largeur des boîtes de projet */
+            max-width: 350px;
+            /* Limiter la largeur */
+        }
+
+        .top-header h1 {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        nav {
+            padding: 15px 3vw;
+        }
+
+        .wrapper {
+            padding-inline: 3vw;
+        }
+
+        .typerole {
+            font-size: 24px;
+        }
+
+        .typenames {
+            font-size: 20px;
+        }
+
+        .featured-text-btn .btn {
+            width: 100%;
+            /* Les boutons prennent toute la largeur */
+        }
+
+        .project-box {
+            padding: 20px;
+        }
+
+        .about-info,
+        .contact-info-box,
+        .contact-form {
+            padding: 15px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        textarea,
+        button.btn {
+            font-size: 0.9rem;
+            padding: 10px;
+        }
+    }
+</style>
+
+<body>
+    <div class="container">
+        <nav>
+            <div class="nav-logo">
+                <p class="nav-name">Pemntum<span>.</span></p>
+            </div>
+            <!-- nav list des liens de redirection vers les differentes sections -->
+            <div class="nav-menu" id="mynavmenu">
+                <ul class="nav_menu_list">
+                    <li class="nav-list"><a href="#home" class="nav-link active">Accueil</a></li>
+                    <li class="nav-list"><a href="#about" class="nav-link">À propos</a></li>
+                    <li class="nav-list"><a href="#projects" class="nav-link">Projets</a></li>
+                    <li class="nav-list"><a href="#certificates" class="nav-link">Certificats</a></li>
+                    <li class="nav-list"><a href="#contact" class="nav-link">Contact</a></li>
+                </ul>
+            </div>
+            <!-- fin de la liste des lien de rediction vers les sections -->
+            <!-- boutton de telechargement du cv -->
+            <div class="nav-button">
+                <a href="vue/image/pemntum-cv.pdf" download="cv-pemntum" class="btn btn-download">
+                    CV <i class="uil uil-file-alt"></i> <i class="uil uil-arrow-to-bottom"></i>
+                </a>
+            </div>
+            <!-- fin du boutton -->
+            <!-- boutton deroullant du menu sur telephone -->
+            <div class="nav-menu-btn" id="navmenu" >
+                <i class="uil uil-bars"></i>
+            </div>
+            <!-- fin de ce boutton -->
+        </nav>
+
+        <main class="wrapper">
+            <section class="featured-box" id="home">
+                <div class="featured-text">
+                    <span class="typenames">Pemntum David Alex</span>
+                    <p class="typerole">Je suis <span class="typetext">Développeur</span></p>
+                    <div class="featured-text-info">
+                        <p>Expert dans la conception des interfaces web dynamiques et responsives.</p>
+                    </div>
+                    <div class="featured-text-btn">
+                        <button class="btn"><a href="https://wa.me/237659985173" target="_blank" aria-label="whatsapp" style="text-decoration:none; color:white;">Engager Moi</a></button>
+                        <a href="vue/image/pemntum-cv.pdf" download="cv-pemntum" class="btn btn-download-alt">
+                            Télécharger CV <i class="uil uil-file-alt"></i>
+                        </a>
+                    </div>
+                    <div class="social-icons">
+                        <div class="icon"><a href="https://wa.me/237659985173" target="_blank" aria-label="WhatsApp"><i
+                                    class="uil uil-whatsapp"></i></a></div>
+                        <div class="icon"><a href="https://www.linkedin.com/in/pemntum" target="_blank"
+                                aria-label="LinkedIn"><i class="uil uil-linkedin-alt"></i></a></div>
+                        <div class="icon"><a href="https://www.facebook.com/pemntum" target="_blank"
+                                aria-label="Facebook"><i class="uil uil-facebook-f"></i></a></div>
+                        <div class="icon"><a href="https://www.github.com/pemntum" target="_blank"
+                                aria-label="GitHub"><i class="uil uil-github-alt"></i></a></div>
+                    </div>
+                </div>
+                <div class="featured-image">
+                    <img src="vue/image/2.jpg" alt="Photo de Pemntum David Alex">
+                </div>
+            </section>
+
+            <section class="section" id="about">
+                <div class="top-header">
+                    <h1>À propos de moi</h1>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="about-info">
+                            <h3>Description</h3>
+                            <p>Je suis l'etudiant PEMNTUM David Alex informaticien compétent en programmation dans
+                                 les langages de programmation tels que HTML, CSS, JavaScript,
+                                ainsi que les frameworks comme Bootstrap et jQuery. J'ai déjà réalisé plusieurs sites
+                                web responsives et dynamiques. Je sais également travailler en groupe et utiliser
+                                WordPress.</p>
+                            <div class="about-btn">
+                                <a href="vue/image/pemntum-cv.pdf" download="cv-pemntum" class="btn btn-download" style="text-decoration:none; color:#000;">
+                                    Télécharger CV <i class="uil uil-import"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col">
+                        <div class="skills-box">
+                            <h3 class="skill-title">Frontend</h3>
+                            <div class="skills-list">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>Bootstrap</span>
+                                <span>JavaScript</span>
+                            </div>
+                        </div>
+                        <div class="skills-box">
+                            <h3 class="skill-title">Backend</h3>
+                            <div class="skills-list">
+                                <span>PHP</span>
+                                <span>Java</span>
+                            </div>
+                        </div>
+                        <div class="skills-box">
+                            <h3 class="skill-title">Base de données</h3>
+                            <div class="skills-list">
+                                <span>MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="projects">
+                <div class="top-header">
+                    <h1>Projets</h1>
+                </div>
+                <div class="project-container">
+                    <div class="project-box">
+                        <i class="uil uil-briefcase-alt"></i>
+                        <h3>Projets terminés</h3>
+                        <label>2+ projets réalisés</label>
+                        <!-- <p><a href="pages/projets.html" class="link-project" target="_blank">Cliquez ici</a> pour -->
+                            accéder aux projets</p>
+                    </div>
+                    <div class="project-box">
+                        <i class="uil uil-users-alt"></i>
+                        <h3>Clients</h3>
+                        <label>2+ clients satisfaits</label>
+                    </div>
+                    <div class="project-box">
+                        <i class="uil uil-award"></i>
+                        <h3>Expérience</h3>
+                        <label>+2ans dans le domaine</label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="certificates">
+                <div class="top-header">
+                    <h1>Certificats</h1>
+                    <span>Certificats et formations obtenus</span>
+                </div>
+                <div class="project-container">
+                    <div class="project-box">
+                        <i class="uil uil-certificate"></i>
+                        <h3>Développement Web</h3>
+                        <img src="vue/image/c1.jpg" alt="certification 1" width="100%" higth="50%">
+                        <label>Certificat Cursa</label>
+                    </div>
+                    <div class="project-box">
+                        <i class="uil uil-certificate"></i>
+                        <h3>Formation sur Ms-word</h3>
+                        <img src="vue/image/c2.jpg" alt="certification 3" width="100%" higth="50%">
+                        <label>Certification Cursa</label>
+                    </div>
+                    <div class="project-box">
+                        <i class="uil uil-certificate"></i>
+                        <h3>Understanding cloud computing</h3>
+                        <img src="vue/image/certificat-data.jpeg" alt="certification 3" width="100%" higth="50%">
+                        <label>Certification data camp</label>
+                    </div>
+                </div>
+            </section>
+
+            <section class="section" id="contact">
+                <div class="top-header">
+                    <h1>Contact</h1>
+                    <span>Entrons en contact</span>
+                </div>
+                <div class="row">
+                    <div class="col">
+                        <div class="contact-info-box about-info">
+                            <h3 class="contact-title">Email</h3>
+                            <p>pemntumdavid19@gmail.com</p>
+                            <h3 class="contact-title">Téléphone</h3>
+                            <p>+237 6 59985173 / +237 675512034</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; Pemntum David Alex</p>
+        </footer>
+    </div>
+</body>
+</html>
+<script>
+    // S'assure que le DOM est complètement chargé avant d'exécuter le script
+    document.addEventListener('DOMContentLoaded', function() {
+        // Sélectionnez le bouton de basculement du menu (l'icône des barres)
+        const navMenuBtn = document.querySelector('#navmenu');
+        // Sélectionnez l'élément du menu de navigation que vous voulez afficher/masquer
+        const myNavMenu = document.querySelector('#mynavmenu');
+
+        // Ajoutez un écouteur d'événement 'click' au bouton du menu
+        navMenuBtn.addEventListener('click', function() {
+            // Bascule la classe 'active' sur le menu de navigation
+            // La classe 'active' est celle que vous utilisez dans votre CSS pour afficher le menu mobile
+            myNavMenu.classList.toggle('active');
+        });
+
+        // Optionnel: Fermer le menu si l'utilisateur clique en dehors de la navbar
+        window.addEventListener('click', function(event) {
+            // Vérifie si le clic n'est ni sur le bouton du menu, ni à l'intérieur du menu lui-même
+            if (!navMenuBtn.contains(event.target) && !myNavMenu.contains(event.target)) {
+                // Si le menu est ouvert, retire la classe 'active' pour le cacher
+                if (myNavMenu.classList.contains('active')) {
+                    myNavMenu.classList.remove('active');
+                }
+            }
+        });
+
+        // Optionnel: Fermer le menu lorsque l'on clique sur un lien à l'intérieur du menu (pour la navigation mobile)
+        const navLinks = document.querySelectorAll('.nav_menu_list .nav-link');
+        navLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (myNavMenu.classList.contains('active')) {
+                    myNavMenu.classList.remove('active');
+                }
+            });
+        });
+    });
+</script>
